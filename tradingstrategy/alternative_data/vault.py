@@ -15,6 +15,7 @@ import logging
 from enum import Enum
 from math import inf
 from pathlib import Path
+from sys import float_info
 from typing import Iterable
 
 import numpy as np
@@ -1014,6 +1015,30 @@ def _parse_vault_metadata(entry: dict) -> VaultMetadata:
         else None
     )
 
+    def _parse_minimum(value: object) -> float | None:
+        """Accept decimal token amounts that fit the typed metadata field."""
+        if type(value) in (int, float) and 0 <= value <= float_info.max:
+            return float(value)
+        return None
+
+    def _parse_raw_minimum(value: object) -> str | None:
+        """Keep exact raw units without interpreting rounded numbers as integers."""
+        if type(value) is int and value >= 0:
+            return str(value)
+        if isinstance(value, str) and value.isascii() and value.isdecimal():
+            return value
+        return None
+
+    # Accountable also publishes the floor in its deposit-manager object.
+    # Use it when the whole top-level observation is missing. In particular,
+    # an explicit top-level zero must not pick up a positive raw fallback.
+    minimum_deposit = _parse_minimum(entry.get("minimum_deposit"))
+    minimum_deposit_raw = _parse_raw_minimum(entry.get("minimum_deposit_raw"))
+    deposit_manager = entry.get("deposit_manager")
+    if minimum_deposit is None and minimum_deposit_raw is None and isinstance(deposit_manager, dict):
+        minimum_deposit = _parse_minimum(deposit_manager.get("min_deposit"))
+        minimum_deposit_raw = _parse_raw_minimum(deposit_manager.get("min_deposit_raw"))
+
     return VaultMetadata(
         vault_name=entry.get("name"),
         protocol_name=entry.get("protocol"),
@@ -1043,6 +1068,9 @@ def _parse_vault_metadata(entry: dict) -> VaultMetadata:
         deposit_fee=entry.get("deposit_fee"),
         withdrawal_fee=entry.get("withdraw_fee"),
         lockup_days=lockup_days,
+        minimum_deposit=minimum_deposit,
+        minimum_deposit_raw=minimum_deposit_raw,
+        minimum_redemption=_parse_minimum(entry.get("minimum_redemption")),
         estimated_settlement=(
             datetime.timedelta(seconds=entry["estimated_settlement"])
             if isinstance(entry.get("estimated_settlement"), (int, float)) and entry["estimated_settlement"] > 0

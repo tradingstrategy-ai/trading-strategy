@@ -4,7 +4,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import logging
-from dataclasses import dataclass, field
+from dataclasses import MISSING, dataclass, field, fields
 from enum import Enum
 from typing import Iterable, TypeAlias, Any, Collection, TYPE_CHECKING
 
@@ -698,8 +698,33 @@ class VaultMetadata:
     #: loading published data should not choose an executor's simulation defaults.
     vault_protocol_rules: VaultProtocolRules | None = None
 
+    #: Published deposit floor in denomination-token units. Zero means no
+    #: minimum and None means unknown. Validate live orders with the adapter.
+    minimum_deposit: float | None = None
+
+    #: Exact deposit floor as a raw denomination-token integer string. Comes
+    #: from the same JSON source as the denomination-token amount.
+    minimum_deposit_raw: str | None = None
+
+    #: Published redemption floor in decimal share-token units. Zero means no
+    #: minimum and None means unknown.
+    minimum_redemption: float | None = None
+
     def __post_init__(self):
         assert type(self.features) == list
+
+    def __setstate__(self, state: list) -> None:
+        """Default fields absent from older pickled strategy universes.
+
+        Frozen slotted dataclasses pickle their fields in definition order.
+        Keep that format and fill in trailing defaults for older snapshots.
+        """
+        metadata_fields = fields(self)
+        for metadata_field, value in zip(metadata_fields, state):
+            object.__setattr__(self, metadata_field.name, value)
+        for metadata_field in metadata_fields[len(state):]:
+            if metadata_field.default is not MISSING:
+                object.__setattr__(self, metadata_field.name, metadata_field.default)
 
 
 @dataclass(slots=True, frozen=True)

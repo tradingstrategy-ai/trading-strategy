@@ -1,5 +1,7 @@
 # Current
 
+- Carry published vault deposit and redemption minimums from the JSON export into trading-pair metadata (2026-12-04).
+
 - Preserve the `unsupported_protocol` vault permission status instead of treating it as unknown (2026-11-15).
 
 - Clarify vault timing metadata and its regression test, and add contributor guidance for contextual, plain-language comments and docstrings (2026-11-14).
