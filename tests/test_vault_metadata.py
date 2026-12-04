@@ -158,6 +158,74 @@ def test_dex_pair_get_vault_metadata() -> None:
             break
 
 
+def test_vault_trade_minimums_reach_pair_metadata() -> None:
+    """Preserve the minimums omitted when ECO sized its December 2026 Accountable deposit.
+
+    ECO tried to deposit 235.608859 USDC into aHYPERLOOP despite the published
+    1,000 USDC floor. Feed the producer fields through the normal JSON loader
+    and pair mapping, including older rows that did not publish these limits.
+
+    1. Load representative JSON rows through the published metadata loader.
+    2. Carry the incident values through the normal pair conversion.
+    3. Restore a saved metadata record created before these fields existed.
+    """
+    # 1. Load the incident row and exercise fallback, zero and malformed values.
+    address = "0x23b148d8f389c5821739381f1ff87bb7e1162566"
+    accountable = _make_vault_entry(
+        address,
+        "aHYPERLOOP",
+        chain_id=143,
+        protocol="Accountable",
+        protocol_slug="accountable",
+        denomination_token_address="0x754704bc059f8c67012fed69bc8a327a5aafb603",
+        denomination="USDC",
+        denomination_decimals=6,
+        share_token_address=address,
+        share_token="aHYPERLOOP",
+        share_token_decimals=6,
+        minimum_deposit=1000.0,
+        minimum_deposit_raw="1000000000",
+        deposit_manager={"min_deposit": 1000.0, "min_deposit_raw": "1000000000"},
+    )
+    cases = (
+        ({"deposit_manager": {"min_deposit": 1.25, "min_deposit_raw": 1250000}, "minimum_redemption": 2.5},
+         (1.25, "1250000", 2.5)),
+        ({"minimum_deposit": 0, "minimum_deposit_raw": "0", "minimum_redemption": 0,
+          "deposit_manager": {"min_deposit": 10, "min_deposit_raw": 10000000}}, (0.0, "0", 0.0)),
+        ({"minimum_deposit": True, "minimum_deposit_raw": 1.5, "minimum_redemption": -1,
+          "deposit_manager": "unknown"}, (None, None, None)),
+        ({"minimum_deposit": 0, "deposit_manager": {"min_deposit_raw": "10000000"}}, (0.0, None, None)),
+        ({"minimum_deposit_raw": "100000000000000000001"}, (None, "100000000000000000001", None)),
+        ({"minimum_deposit": 10**400, "minimum_redemption": 10**400}, (None, None, None)),
+        ({}, (None, None, None)),
+    )
+    rows = [accountable]
+    for index, (fields, _) in enumerate(cases, start=1):
+        rows.append(_make_vault_entry(f"0x{index:040x}", f"Vault {index}", **fields))
+    vaults = load_vault_database_with_metadata({"vaults": rows})
+    by_name = {v.name: v.metadata for v in vaults.iterate_vaults()}
+    for index, (_, expected) in enumerate(cases, start=1):
+        metadata = by_name[f"Vault {index}"]
+        assert (metadata.minimum_deposit, metadata.minimum_deposit_raw, metadata.minimum_redemption) == expected
+
+    # 2. Read the typed fields through the normal pair accessor.
+    exchanges, pairs_df = convert_vaults_to_trading_pairs([vaults.get_by_vault_spec((143, address))])
+    universe = PandasPairUniverse(
+        pairs_df, exchange_universe=ExchangeUniverse({e.exchange_id: e for e in exchanges}),
+    )
+    metadata = next(iter(universe.iterate_pairs())).get_vault_metadata()
+    assert metadata.minimum_deposit == 1000.0
+    assert metadata.minimum_deposit_raw == "1000000000"
+    assert metadata.minimum_redemption is None
+
+    # 3. Saved universes serialise slotted metadata as a positional field list.
+    legacy = object.__new__(VaultMetadata)
+    legacy.__setstate__(metadata.__getstate__()[:-3])
+    assert legacy.vault_name == "aHYPERLOOP"
+    assert (legacy.minimum_deposit, legacy.minimum_deposit_raw, legacy.minimum_redemption) == (None, None, None)
+    assert replace(legacy, minimum_deposit=1000.0, minimum_deposit_raw="1000000000") == metadata
+
+
 def test_limit_to_native_usdc():
     """Verify address-aware native USDC filtering on VaultUniverse.
 

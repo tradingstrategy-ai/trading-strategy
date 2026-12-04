@@ -698,8 +698,30 @@ class VaultMetadata:
     #: loading published data should not choose an executor's simulation defaults.
     vault_protocol_rules: VaultProtocolRules | None = None
 
+    #: Published deposit floor in denomination-token units. Zero means no
+    #: minimum and None means unknown. Validate live orders with the adapter.
+    minimum_deposit: float | None = None
+
+    #: Exact deposit floor as a raw denomination-token integer string. Comes
+    #: from the same JSON source as the denomination-token amount.
+    minimum_deposit_raw: str | None = None
+
+    #: Published redemption floor in decimal share-token units. Zero means no
+    #: minimum and None means unknown.
+    minimum_redemption: float | None = None
+
     def __post_init__(self):
         assert type(self.features) == list
+
+    def __getattr__(self, name: str) -> None:
+        """Supply the new defaults when reading a vault from an older universe.
+
+        The frozen slotted dataclass pickle stores fields in order. A snapshot
+        created before the amount fields existed leaves their slots unset.
+        """
+        if name in ("minimum_deposit", "minimum_deposit_raw", "minimum_redemption"):
+            return None
+        raise AttributeError(name)
 
 
 @dataclass(slots=True, frozen=True)
