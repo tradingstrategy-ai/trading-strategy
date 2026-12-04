@@ -4,7 +4,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import logging
-from dataclasses import MISSING, dataclass, field, fields
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Iterable, TypeAlias, Any, Collection, TYPE_CHECKING
 
@@ -713,18 +713,15 @@ class VaultMetadata:
     def __post_init__(self):
         assert type(self.features) == list
 
-    def __setstate__(self, state: list) -> None:
-        """Default fields absent from older pickled strategy universes.
+    def __getattr__(self, name: str) -> None:
+        """Supply the new defaults when reading a vault from an older universe.
 
-        Frozen slotted dataclasses pickle their fields in definition order.
-        Keep that format and fill in trailing defaults for older snapshots.
+        The frozen slotted dataclass pickle stores fields in order. A snapshot
+        created before the amount fields existed leaves their slots unset.
         """
-        metadata_fields = fields(self)
-        for metadata_field, value in zip(metadata_fields, state):
-            object.__setattr__(self, metadata_field.name, value)
-        for metadata_field in metadata_fields[len(state):]:
-            if metadata_field.default is not MISSING:
-                object.__setattr__(self, metadata_field.name, metadata_field.default)
+        if name in ("minimum_deposit", "minimum_deposit_raw", "minimum_redemption"):
+            return None
+        raise AttributeError(name)
 
 
 @dataclass(slots=True, frozen=True)
