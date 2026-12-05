@@ -1039,7 +1039,9 @@ def _parse_vault_metadata(entry: dict) -> VaultMetadata:
         minimum_deposit = _parse_minimum(deposit_manager.get("min_deposit"))
         minimum_deposit_raw = _parse_raw_minimum(deposit_manager.get("min_deposit_raw"))
 
+    transaction_costs = entry.get("transaction_costs")
     return VaultMetadata(
+        transaction_costs=transaction_costs if isinstance(transaction_costs, dict) else None,
         vault_name=entry.get("name"),
         protocol_name=entry.get("protocol"),
         protocol_slug=entry.get("protocol_slug"),
