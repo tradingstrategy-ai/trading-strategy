@@ -710,6 +710,9 @@ class VaultMetadata:
     #: minimum and None means unknown.
     minimum_redemption: float | None = None
 
+    #: Published transaction gas observations by scenario and direction.
+    transaction_costs: dict | None = None
+
     def __post_init__(self):
         assert type(self.features) == list
 
@@ -717,9 +720,9 @@ class VaultMetadata:
         """Supply the new defaults when reading a vault from an older universe.
 
         The frozen slotted dataclass pickle stores fields in order. A snapshot
-        created before the amount fields existed leaves their slots unset.
+        created before the optional fields existed leaves their slots unset.
         """
-        if name in ("minimum_deposit", "minimum_deposit_raw", "minimum_redemption"):
+        if name in ("minimum_deposit", "minimum_deposit_raw", "minimum_redemption", "transaction_costs"):
             return None
         raise AttributeError(name)
 
