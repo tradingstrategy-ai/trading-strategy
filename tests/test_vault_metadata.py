@@ -85,6 +85,30 @@ def _make_vault_entry(address: str, name: str, **extra) -> dict:
     return entry
 
 
+def test_vault_metadata_preserves_transaction_cost_observations() -> None:
+    """Keep directional cost evidence usable alongside older catalogue entries.
+
+    1. Load a published cost observation with legacy and malformed entries.
+    2. Verify pair metadata carries the original successful and failed attempts.
+    """
+    # 1. Load a published cost observation with legacy and malformed entries.
+    costs = {"default": {"entry": {
+        "last_success": {"status": "success", "route": "direct_investor", "steps": [{"chargeable_gas": 100_000}]},
+        "last_attempt": {"status": "failed", "steps": []},
+    }}}
+    vaults = load_vault_database_with_metadata({"vaults": [
+        _make_vault_entry("0x" + "1" * 40, "Measured", transaction_costs=costs),
+        _make_vault_entry("0x" + "2" * 40, "Legacy"),
+        _make_vault_entry("0x" + "3" * 40, "Malformed", transaction_costs=[]),
+    ]})
+
+    # 2. Verify pair metadata carries the original successful and failed attempts.
+    by_name = {v.name: v.export_as_trading_pair()["token_metadata"] for v in vaults.iterate_vaults()}
+    assert by_name["Measured"].transaction_costs == costs
+    assert by_name["Legacy"].transaction_costs is None
+    assert by_name["Malformed"].transaction_costs is None
+
+
 @pytest.mark.skipif(
     os.environ.get(VAULT_PRO_API_KEY_ENV_VAR) is None,
     reason=f"Set {VAULT_PRO_API_KEY_ENV_VAR} environment variable to run this test",
@@ -220,8 +244,9 @@ def test_vault_trade_minimums_reach_pair_metadata() -> None:
 
     # 3. Saved universes serialise slotted metadata as a positional field list.
     legacy = object.__new__(VaultMetadata)
-    legacy.__setstate__(metadata.__getstate__()[:-3])
+    legacy.__setstate__(metadata.__getstate__()[:-4])
     assert legacy.vault_name == "aHYPERLOOP"
+    assert legacy.transaction_costs is None
     assert (legacy.minimum_deposit, legacy.minimum_deposit_raw, legacy.minimum_redemption) == (None, None, None)
     assert replace(legacy, minimum_deposit=1000.0, minimum_deposit_raw="1000000000") == metadata
 
