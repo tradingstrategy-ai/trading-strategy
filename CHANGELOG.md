@@ -1,5 +1,7 @@
 # Current
 
+- Replace upstream `orjson` with `meteorjson` for strict JSON reads and `fastsimdjson` for cache and bundle writes (2026-12-10).
+
 - Carry published vault deposit and redemption minimums from the JSON export into trading-pair metadata (2026-12-04).
 
 - Preserve the `unsupported_protocol` vault permission status instead of treating it as unknown (2026-11-15).

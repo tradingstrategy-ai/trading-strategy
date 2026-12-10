@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from pprint import pformat
 
-import orjson
+import meteorjson
 
 
 @dataclass(slots=True, frozen=True)
@@ -198,7 +198,7 @@ class TokenMetadata:
         assert isinstance(path, Path)
         assert path.is_file()
 
-        data = orjson.loads(path.read_bytes())
+        data = meteorjson.loads(path.read_bytes())
         try:
             metadata = TokenMetadata(**data)
         except TypeError as e:

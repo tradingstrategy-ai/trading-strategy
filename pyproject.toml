@@ -58,7 +58,7 @@ python = ">=3.10,<4"
 requests = "^2.28.1"
 tqdm = "^4.61.2"
 tqdm-loggable = ">=0.3"
-web3-ethereum-defi = {version = ">=0.40", extras = ["data", "test", "web3v6"]}
+web3-ethereum-defi = {version = ">=0.40", extras = ["data", "test"]}
 
 # Legacy strategy and trading engines
 coloredlogs = {version = "^15.0.1", optional = true}
@@ -69,14 +69,19 @@ trading-strategy-qstrader = {version = "^0.5.0", optional = true}
 
 # Needed for direct data feeds
 dash = {version = "^2.7.1", optional = true}
-orjson = "^3.10.11"
+fastsimdjson = "^2.2" # Byte encoding for JSON-derived cache and bundle records
+meteorjson = "^3.13" # Preserve strict decoding of remote data and existing caches
 typer = {version = "^0.7.0", optional = true}
 
 [tool.poetry.dev-dependencies]
 # Vault permission tests require Git APIs not yet in PyPI 1.2. Keep this source
 # pin in the development group so executor consumers can supply their editable
 # deps/web3-ethereum-defi checkout. The lock also installs this source in CI.
-web3-ethereum-defi = {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "44f365a21897a6694e73070cb1327dc9fb50f737", extras = ["data", "test"]}
+# Retain the previous pin for Python 3.10. Current eth-defi requires Python 3.11.
+web3-ethereum-defi = [
+  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "dec0427165e3be4078f4bbf6f2b573b00b3e1725", extras = ["data", "test"], python = ">=3.11"},
+  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "44f365a21897a6694e73070cb1327dc9fb50f737", extras = ["data", "test"], python = "<3.11"},
+]
 coloredlogs = "^15.0.1"
 ipdb = "^0.13.9"
 memory-profiler = "^0.60.0"

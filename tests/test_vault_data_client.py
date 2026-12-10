@@ -117,6 +117,17 @@ def test_scan_manifest_is_fetched_without_parquet_cache(
     response.close.assert_called_once()
 
 
+def test_manifest_rejects_non_finite_json(client: VaultDataClient) -> None:
+    """Invalid numeric JSON fails at decoding before manifest validation."""
+    response = Mock(status_code=200, headers={})
+    response.iter_content.return_value = [b'{"schema_version":1,"unexpected":NaN}']
+    client.session.get.return_value = response
+
+    with pytest.raises(ValueError, match="Vault scan manifest is not valid JSON"):
+        client.fetch_vault_scan_manifest()
+    response.close.assert_called_once()
+
+
 def test_manifest_budget_and_http_failures(client: VaultDataClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Bound slow JSON reads without rejecting a healthy response after 20 seconds.
 

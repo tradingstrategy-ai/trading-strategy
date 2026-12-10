@@ -58,7 +58,7 @@ from urllib.parse import quote
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
-import orjson
+import meteorjson
 import pandas as pd
 import requests
 
@@ -352,8 +352,8 @@ class VaultDataClient:
             if response is not None:
                 response.close()
         try:
-            document = orjson.loads(payload)
-        except orjson.JSONDecodeError as exc:
+            document = meteorjson.loads(payload)
+        except meteorjson.JSONDecodeError as exc:
             raise ValueError(f"Vault scan manifest is not valid JSON: {exc}") from None
         return validate_vault_scan_manifest(document)
 
@@ -559,7 +559,7 @@ class VaultDataClient:
         """
 
         def read(path: Path) -> "VaultUniverse":
-            return load_vault_database_with_metadata(orjson.loads(path.read_bytes()))
+            return load_vault_database_with_metadata(meteorjson.loads(path.read_bytes()))
 
         return self._read_dataset(VaultDataset.vault_metadata, read)
 
