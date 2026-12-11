@@ -78,7 +78,7 @@ typer = {version = "^0.7.0", optional = true}
 # deps/web3-ethereum-defi checkout. The lock also installs this source in CI.
 # Retain the previous pin for Python 3.10. Current eth-defi requires Python 3.11.
 web3-ethereum-defi = [
-  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "a5e4f509e3b1bf2014f4a6accf218748e729e8a2", extras = ["data", "test"], python = ">=3.11"},
+  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "b90d6d4ca9c5e86a749ac53da2028677dd247b66", extras = ["data", "test"], python = ">=3.11"},
   {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "44f365a21897a6694e73070cb1327dc9fb50f737", extras = ["data", "test"], python = "<3.11"},
 ]
 coloredlogs = "^15.0.1"

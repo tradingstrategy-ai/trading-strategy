@@ -8508,8 +8508,8 @@ test = ["pytest-xdist (>=3.3.1,<4.0.0)"]
 [package.source]
 type = "git"
 url = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git"
-reference = "a5e4f509e3b1bf2014f4a6accf218748e729e8a2"
-resolved_reference = "a5e4f509e3b1bf2014f4a6accf218748e729e8a2"
+reference = "b90d6d4ca9c5e86a749ac53da2028677dd247b66"
+resolved_reference = "b90d6d4ca9c5e86a749ac53da2028677dd247b66"
 
 [[package]]
 name = "web3-google-hsm"
@@ -9013,4 +9013,4 @@ qstrader = ["scipy", "trading-strategy-qstrader"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<4"
-content-hash = "39cb50d4c3968556fdf362a2c9e50a22fd98b81e25c03a2d9471f9cd664ab95a"
+content-hash = "9d625ed9970f009f5b02ea319bffabac9c5eb2d4d5a6906e0f7e4456350a7d0c"
