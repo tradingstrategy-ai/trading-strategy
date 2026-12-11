@@ -1,6 +1,8 @@
 """Tests for vault dataset downloads through the Creem API."""
 
 import datetime
+import gzip
+import math
 import os
 from pathlib import Path
 from unittest.mock import Mock
@@ -115,6 +117,27 @@ def test_scan_manifest_is_fetched_without_parquet_cache(
     )
     download_func.assert_not_called()
     response.close.assert_called_once()
+
+
+@pytest.mark.parametrize("body", [b'{"schema_version":', gzip.compress(b'{"schema_version":1}')])
+def test_manifest_rejects_invalid_body(client: VaultDataClient, body: bytes) -> None:
+    """Reject malformed text and compressed bytes at the size-limited JSON boundary."""
+    response = Mock(status_code=200, headers={})
+    response.iter_content.return_value = [body]
+    client.session.get.return_value = response
+
+    with pytest.raises(ValueError, match="Vault scan manifest is not valid JSON"):
+        client.fetch_vault_scan_manifest()
+    response.close.assert_called_once()
+
+
+def test_manifest_accepts_non_finite_values_in_extra_fields(client: VaultDataClient) -> None:
+    """Allow the parser's numeric extensions in fields outside the manifest schema."""
+    response = Mock(status_code=200, headers={})
+    response.iter_content.return_value = [b'{"schema_version":1,"published_at":"2026-09-22T03:20:00Z","price_file":{"key":"prices","etag":"abc"},"chains":{},"extra":NaN}']
+    client.session.get.return_value = response
+
+    assert math.isnan(client.fetch_vault_scan_manifest()["extra"])
 
 
 def test_manifest_budget_and_http_failures(client: VaultDataClient, monkeypatch: pytest.MonkeyPatch) -> None:

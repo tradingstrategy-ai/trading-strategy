@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from pprint import pprint
 
 import pytest
@@ -22,6 +23,21 @@ def test_category_pairs(persistent_test_client):
     mask = category_df["category"] == "Decentralized Finance (DeFi)"
     pair_ids = category_df[mask]["pair_id"]
     assert len(pair_ids) > 100
+
+
+def test_coingecko_bundle_round_trip(tmp_path: Path) -> None:
+    """Preserve UTF-8 token metadata and its lookup after a compressed cache write."""
+    entry = {
+        "id": {"id": "test-token", "platforms": {"ethereum": "0x0000000000000000000000000000000000000001"}},
+        "metadata": {"categories": ["Café"]},
+    }
+    bundle = tmp_path / "coingecko.json.zst"
+
+    CoingeckoUniverse([entry]).save(bundle)
+    reloaded = CoingeckoUniverse.load(bundle)
+
+    assert reloaded.get_by_coingecko_id("test-token") == entry
+    assert reloaded.get_entries_by_category("Café") == [entry]
 
 
 @pytest.mark.skipif(os.environ.get("COINGECKO_API_KEY") is None, reason="COINGECKO_API_KEY env needed")

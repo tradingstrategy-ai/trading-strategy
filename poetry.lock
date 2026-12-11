@@ -963,19 +963,20 @@ files = [
 
 [[package]]
 name = "choreographer"
-version = "1.2.1"
+version = "1.4.0"
 description = "Devtools Protocol implementation for chrome."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.9"
 groups = ["main", "dev"]
 files = [
-    {file = "choreographer-1.2.1-py3-none-any.whl", hash = "sha256:9af5385effa3c204dbc337abf7ac74fd8908ced326a15645dc31dde75718c77e"},
-    {file = "choreographer-1.2.1.tar.gz", hash = "sha256:022afd72b1e9b0bcb950420b134e70055a294c791b6f36cfb47d89745b701b5f"},
+    {file = "choreographer-1.4.0-py3-none-any.whl", hash = "sha256:8acba7ce8e912e1193628eea5bbfd76ac3d63328e3195b2527c04675f16780f7"},
+    {file = "choreographer-1.4.0.tar.gz", hash = "sha256:97ed6d2b44b71271b6cd9fc87816d23bef4fd5eca9855dc24dfa0033ebf08c77"},
 ]
 markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\"", dev = "implementation_name == \"cpython\" or implementation_name == \"pypy\""}
 
 [package.dependencies]
 logistro = ">=2.0.1"
+platformdirs = ">=4.3.6"
 simplejson = ">=3.19.3"
 
 [[package]]
@@ -1073,7 +1074,7 @@ files = [
     {file = "colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"},
     {file = "colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"},
 ]
-markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and (extra == \"direct-feed\" and sys_platform == \"win32\" or platform_system == \"Windows\")", dev = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and (platform_system == \"Windows\" or sys_platform == \"win32\")"}
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and (extra == \"direct-feed\" or platform_system == \"Windows\") and (sys_platform == \"win32\" or platform_system == \"Windows\")", dev = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and (platform_system == \"Windows\" or sys_platform == \"win32\")"}
 
 [[package]]
 name = "coloredlogs"
@@ -1717,7 +1718,7 @@ description = "Easily serialize dataclasses to and from JSON."
 optional = false
 python-versions = ">=3.7,<3.13"
 groups = ["main"]
-markers = "python_version <= \"3.12\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"
+markers = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and python_version < \"3.13\""
 files = [
     {file = "dataclasses_json-0.5.14-py3-none-any.whl", hash = "sha256:5ec6fed642adb1dbdb4182badb01e0861badfd8fda82e3b67f44b2d1e9d10d21"},
     {file = "dataclasses_json-0.5.14.tar.gz", hash = "sha256:d82896a94c992ffaf689cd1fafc180164e2abdd415b8f94a7f78586af5886236"},
@@ -2224,6 +2225,89 @@ markers = {main = "(implementation_name == \"cpython\" or implementation_name ==
 devel = ["colorama", "json-spec", "jsonschema", "pylint", "pytest", "pytest-benchmark", "pytest-cache", "validictory"]
 
 [[package]]
+name = "fastsimdjson"
+version = "2.2.0"
+description = "Fast JSON parsing for Python, built on simdjson"
+optional = false
+python-versions = ">=3.10"
+groups = ["main", "dev"]
+files = [
+    {file = "fastsimdjson-2.2.0-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:4a4057383b171c73b049acfa731e30b0950b9be3d774f0bcb2def6a656130c33"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:cd50278b8641d160512f8ea74a103275a8ab806f7fe901d6efeb063e41169f42"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:be9271ea397e4a072a4e9fa0405ca0be3afcfa1edfede3764b091d168d9b5e4f"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7c3e3b4d680ca0ca8a5236f4b059242080209028bc92648716140ffd3802092e"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7557dcae8c7e71c24d4be66e24a71c5397570ccbfe0dc1fecb4bd996629d1172"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:891571c43c64f1270ea23339a835963f54a4efd83c9d8437cdfd1144051ad218"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:e290d45798ca93b865935b55f8253e6092ea731590b7ba970129149dd91a6f8a"},
+    {file = "fastsimdjson-2.2.0-cp310-cp310-win_amd64.whl", hash = "sha256:ba02c2f5235f91e030d48733d03bb6c287ae592ec19dbc55a1aa87efb8d06980"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:fe306cbda452d9ec0f7784723479765fa4c509ebec6e1af3a706bcbfca1133f9"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:bd362ddb1f4aa003f68fdbfd956fedbd7b9eb3caa408aa0dae83fbef26890260"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:ddaf8009bb2b471210e9b02becb490a09e2d1b8d3cede3f110313671206f01ac"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:102a54a5c42d816ada5acb6ec0a08b118f2f755b2bef5ae693d4abf61a94258c"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:54d8d010856393de9a55518b796d36169a06010c4d9ab03739b4f988cdb05383"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6179de7bf96a9d16bea12d4985e29fd66943e1d19c1150da7b93d08b7b256ab4"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:0fdcb957bef4a43bbf0d35bf840d3af8682d796441c5309da9e840748d346823"},
+    {file = "fastsimdjson-2.2.0-cp311-cp311-win_amd64.whl", hash = "sha256:e80142bfcf9cfae61aaf962dccec52c5a5e2c8c15ef281061963ad047fb2aa7e"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:6b8f44e85f02f2324a8b57da8652e7e9968ec49cbde22311a562dd69d05555a6"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:a37eb0e9cddda2ea1a228610ad59c31380c1337a33091f76299ba5fc20c7c361"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3c3e82769ecbd3554853b748a3ed7e5e8cf7733b093eaf840b9f720138b359df"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:54c6020021fd47cea87e2e41d17b57cd02012ffe139172e414c4e3145b986a88"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fa94082f6f4465202d448d8048f21455a6454541bfee4f6cd22e525c5ab6b136"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:cda6a42c14b5285e0225b0dc23bd83789a8977598d12db04a46c50b1dfe86ea7"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:2e611f34d842f6215ee00fa5ffe32bd5d12851c74838a05544887ae85999518b"},
+    {file = "fastsimdjson-2.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:8b1e41ce9f44fb0980b1d87a1f604078ef15b6adb5e4cc44424bf721cbed7633"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:d658c8b6228779c019cdff724e5946c3640cfed2c6a7f1ae49c5b4aace5544cb"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:a4b91497ce4f8c5e9b43e60ffe53992e1b956e223d325d54a0d262cecb9e9113"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:7e3810f70c92900594c9911be591f20817c974e74d7d1cb41401389f497e0f96"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:79d1f2ffd0f5f695a20d50e08137e20575c944355b6a44d038aa491118db97bc"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:29dbf6c595754e37435719e594c634076af345218609104cc3cf73435970d111"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:fd78e58b9465d4481107df42eb70fb9df873d23963e50fad008d2687a72bf720"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:bfa7dbd9d4f747d7af37405906a0454c1cbaabcd12f18c84d340b7ec16151802"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl", hash = "sha256:ef154aaa739a615f4a2a704541918a2ec27ae5b6519c05350e207c99d5bf9382"},
+    {file = "fastsimdjson-2.2.0-cp313-cp313-win_amd64.whl", hash = "sha256:ef0ba13b6a409e069d93ba2901c9f01e9f552732663b15d01356532d3a316cf6"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:5cf1250ff736f7fa6115ca6038f1989498f878b95998db4a49057e4f41082bad"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:5b99d3eb4558e63d6de56d455030facdba5cd096442127387bf347a849f73004"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:27562f178559c51a0d3c5a5109a55d0cd2842161f51dbcaab5c137ccc8def275"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bdc178e9354ad63a0ed54e802917c46433ba1cdaac325f525bf25880c494ba1b"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8b41adebf761810031e2d6c3077242c3d414c1c44ff01a4694688f3c1c7be982"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:7286dbf8e023282b9edf70c310e657cee6ebe9fc9e06553863f95aa47cc4623f"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:7b574aeef1b96a15a91f1f978cf49618de644323463b4eda55fd96d9e5fd43db"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl", hash = "sha256:9b8e4f838c28104db752a1916e05bbfbe71b424e02b22695abe3c07477640edc"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314-win_amd64.whl", hash = "sha256:842c60f0a4c9b4eeccbf67151367e1c49f9868e16eb232436d213458dd6843ee"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:6766f5e9eec7ad151829c76e72f21240411166b89b4a9d15c9d8eddc604704ed"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:64a893d5561cb09c21a5896fe02d456219ef3ef356e1fa0cf9e87974556755d9"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:c7398de1802d4f0c1798ed16c9ccabea23f33fbca69f44311a5f3381e7f4b8bd"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dbe0c189422ff75bc2942770dd87d373779503ca8eb1f0bd52ea9d6d077ffbc4"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7f29358edc1122bfb8bf1ecb9fad55963cd682f21412abd75a6fa67c4d9ce457"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:c2962113568bdb9decc6864ac07dc0be06f017bd7cf4fb40f5ebca0200af1f9a"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:7019eb30a5866ba1ff27c3c68f7ee679477e377724803d10b2bfc142c3b86488"},
+    {file = "fastsimdjson-2.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:1ab28bf4c5a989964207a7e2f79a7c5aafc86ef65ada32ce260e46b6faf5f3b9"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:18442c89e3e406cb93b713ba6c10fad434229123b39a946b4c3ea7f5f26c54d2"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:c4c03255f95d88f150e2ff295b978e83a4fc7721bb16d787ef0c138c09ccbedf"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:42caf219623ad628aa76d133bec9577405c356d58193b35042e595f193736e62"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ade14b68520719e0bd44ee856e16a8c44c4d2d523fd64df82d9bb8df21683683"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9af71578e645dc2c992d82d78381e05e6e5edac115ca28544144c76a053c44c9"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:b9018250f3085f51d37cfc325f78bb3e9b75dec97ee95029b4c6ea75b882a729"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:8e66b7db53b09a52965487e8b6471e274ee6128530f95dfea0a9aed11dffafa3"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-pyemscripten_2026_5_wasm32.whl", hash = "sha256:918183fbc0a9dbd1ed31d62f58999bedd2f4b663803f757c17523293608a1b18"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315-win_amd64.whl", hash = "sha256:906aa5475599c84c40edc73c808953f92f4b248935abed76a6cb8a8f80a12aee"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:3a1fd8e3448e868616437bd529679061b572f20c46e0d4f89c86640b8d2fd8d3"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:c3a3debce8b9ac157560808b01503f8b57f161c053138fb272248ea2f5f450ad"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:42287b973ef106bc00b59ce869a0b1aee52ab0a98c56e5564de5b299e36ec63f"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:983a930e8a3e824e30c562e52526cbeea0898488710a8117b7efedc9a7d32b0f"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a03b300f56652a62f8a494734ac6061a8a06af16022c8c7774ec900ca39ba20f"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:dfbb114bd96aa8439a9e4a6f9b853f8bb3a67dfbd8076106f71aa6b6a464430f"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:3cee8fdfe579f2cc5045504fe445db32cc58e62309844c8940d4cf219c32ab90"},
+    {file = "fastsimdjson-2.2.0-cp315-cp315t-win_amd64.whl", hash = "sha256:b3d50fd0f059e5095e0c3a3ca8eb0693a8a912181b96c78134b3197bdb173047"},
+    {file = "fastsimdjson-2.2.0.tar.gz", hash = "sha256:fedb492235f815e9dd066d42f948af62fee90c121ba8b6b0143f789554ae7038"},
+]
+markers = {main = "implementation_name == \"cpython\" or implementation_name == \"pypy\"", dev = "python_version >= \"3.11\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
+
+[package.extras]
+bench = ["cattrs", "cysimdjson", "duckdb", "jiter", "jsonyx", "msgpack", "msgspec", "orjson", "ormsgpack", "polars", "pyarrow", "pydantic", "pysimdjson", "python-rapidjson"]
+test = ["msgpack", "mypy", "pytest", "typing_extensions"]
+
+[[package]]
 name = "ffn"
 version = "1.1.2"
 description = "Financial functions for Python"
@@ -2373,6 +2457,44 @@ symfont = ["sympy"]
 type1 = ["xattr ; sys_platform == \"darwin\""]
 unicode = ["unicodedata2 (>=17.0.0) ; python_version <= \"3.14\""]
 woff = ["brotli (>=1.0.1) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=0.8.0) ; platform_python_implementation != \"CPython\"", "zopfli (>=0.1.4)"]
+
+[[package]]
+name = "fpng"
+version = "0.1.0"
+description = "Very fast .PNG image writer for Python"
+optional = false
+python-versions = ">=3.8"
+groups = ["main", "dev"]
+files = [
+    {file = "fpng-0.1.0-cp310-cp310-macosx_10_14_x86_64.whl", hash = "sha256:d7cc970c474553239525d7ca4a0bcef12fa5d85c5b045f55160dfc59f121b62a"},
+    {file = "fpng-0.1.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:f5a6a4a75f2c7ef1f429e70e70a28fc497ab8b0523fc50b31ad98a912976acc1"},
+    {file = "fpng-0.1.0-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:59a795c3874cb668cd0eeefffd1ee96066837adcc24a39b2eb3be7489734e8ca"},
+    {file = "fpng-0.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:526497cb3562e5549326939ab80d14857d3636d5e7bea2f0e383e279120cb6a9"},
+    {file = "fpng-0.1.0-cp310-cp310-win_amd64.whl", hash = "sha256:2a8f8f6837de386c7db21ff5dfe66aff8ef48d3b6ad0f937484a93a5b2392218"},
+    {file = "fpng-0.1.0-cp311-cp311-macosx_10_14_x86_64.whl", hash = "sha256:2ec7c07baf0002b58f9993d17ac1d750d3069483c17f56e876fab6f65f2eff66"},
+    {file = "fpng-0.1.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:946408e9fad200c39534925aee786229f4955a5f7563ac0aa25ba7d5af25041d"},
+    {file = "fpng-0.1.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:d9f730cea02cefe179192eee7739af25fa354ab1c825260a6b9a11c6c789e3f5"},
+    {file = "fpng-0.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:bdd2453def9ce80fc5bc5649bd255ca838abb804e6439af9e6314ff27524252a"},
+    {file = "fpng-0.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:ad9d8373e8e75fcdaf5508f4efb29229d0ec0f5881a6162f8af272046fe749cb"},
+    {file = "fpng-0.1.0-cp312-abi3-macosx_10_14_x86_64.whl", hash = "sha256:17e0e1153fb08c813595d7e7a7a0f5658f5724f30d94a497259065d9669930fb"},
+    {file = "fpng-0.1.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:bf426433fe7ee87cfe67ea6489b7a4ce8ed1aa61805a67560a83669e0fa19c07"},
+    {file = "fpng-0.1.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:f8e9e336f8212b7cbef162078c920c84f9c0791a2b6707c813877d842f78996e"},
+    {file = "fpng-0.1.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:7c7b09b21050ac32a60624086abb076a57f962aa378cb3008e608728f1c50584"},
+    {file = "fpng-0.1.0-cp312-abi3-win_amd64.whl", hash = "sha256:8e8ddbbe07f0c120266826eb26e14da04fb6bd29422a98cacc8c20ecee0c1dea"},
+    {file = "fpng-0.1.0-cp39-cp39-macosx_10_14_x86_64.whl", hash = "sha256:6ad7fab8b76d130817defc3ff3a3bf03d84e8905c54979aa185c496e40b53fce"},
+    {file = "fpng-0.1.0-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:1eea4e271a500ffd8c58159dae94e312c5eb5e8246de391e69c55b282c8ec5d7"},
+    {file = "fpng-0.1.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:f34a86b16b721fc1a2d213cd7f5406f11fa66af86c0a5489bf938af8f5fee84b"},
+    {file = "fpng-0.1.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5fe8e5b2bb0e08c8c95b8968ef73365c2fe06e9d6d5f107de5ccb29f6b20b228"},
+    {file = "fpng-0.1.0-cp39-cp39-win_amd64.whl", hash = "sha256:09222b78da6f87bf0b86621c22a678f258140227af804bd1194f4dc9f0f56e35"},
+    {file = "fpng-0.1.0.tar.gz", hash = "sha256:5ed3f96bd531d1af6976e9fc317db14ff7db5ad6ba9597a12b830dbf4363654a"},
+]
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version >= \"3.11\"", dev = "python_version >= \"3.11\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
+
+[package.dependencies]
+lazy_loader = "*"
+
+[package.extras]
+test = ["Pillow", "numpy", "opencv_python", "pytest"]
 
 [[package]]
 name = "fqdn"
@@ -2753,14 +2875,14 @@ markers = {main = "(implementation_name == \"cpython\" or implementation_name ==
 google-auth = ">=2.14.1,<3.0.0"
 googleapis-common-protos = ">=1.56.2,<2.0.0"
 grpcio = [
-    {version = ">=1.33.2,<2.0.0", optional = true, markers = "extra == \"grpc\""},
     {version = ">=1.49.1,<2.0.0", optional = true, markers = "python_version >= \"3.11\" and extra == \"grpc\""},
     {version = ">=1.75.1,<2.0.0", optional = true, markers = "python_version >= \"3.14\" and extra == \"grpc\""},
+    {version = ">=1.33.2,<2.0.0", optional = true, markers = "extra == \"grpc\""},
 ]
 grpcio-status = [
-    {version = ">=1.33.2,<2.0.0", optional = true, markers = "extra == \"grpc\""},
     {version = ">=1.49.1,<2.0.0", optional = true, markers = "python_version >= \"3.11\" and extra == \"grpc\""},
     {version = ">=1.75.1,<2.0.0", optional = true, markers = "python_version >= \"3.14\" and extra == \"grpc\""},
+    {version = ">=1.33.2,<2.0.0", optional = true, markers = "extra == \"grpc\""},
 ]
 proto-plus = [
     {version = ">=1.22.3,<2.0.0"},
@@ -3193,8 +3315,8 @@ files = [
 ]
 
 [package.dependencies]
-decorator = {version = "*", markers = "python_version > \"3.6\""}
-ipython = {version = ">=7.31.1", markers = "python_version > \"3.6\""}
+decorator = {version = "*", markers = "python_version >= \"3.11\""}
+ipython = {version = ">=7.31.1", markers = "python_version >= \"3.11\""}
 tomli = {version = "*", markers = "python_version > \"3.6\" and python_version < \"3.11\""}
 
 [[package]]
@@ -3804,23 +3926,21 @@ markers = {main = "(implementation_name == \"cpython\" or implementation_name ==
 
 [[package]]
 name = "kaleido"
-version = "1.2.0"
+version = "1.5.2"
 description = "Plotly graph export library"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.9"
 groups = ["main", "dev"]
 files = [
-    {file = "kaleido-1.2.0-py3-none-any.whl", hash = "sha256:c27ed82b51df6b923d0e656feac221343a0dbcd2fb9bc7e6b1db97f61e9a1513"},
-    {file = "kaleido-1.2.0.tar.gz", hash = "sha256:fa621a14423e8effa2895a2526be00af0cf21655be1b74b7e382c171d12e71ef"},
+    {file = "kaleido-1.5.2-py3-none-any.whl", hash = "sha256:758ae0712881f3ecfa7bac10fdd4eff9597f6561d34b4802d6225191cca1bb17"},
+    {file = "kaleido-1.5.2.tar.gz", hash = "sha256:a1231ec1219783d7db2a58aeaccc4bee0783500fed0a5f1fe598fb54fbb67670"},
 ]
 markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\"", dev = "implementation_name == \"cpython\" or implementation_name == \"pypy\""}
 
 [package.dependencies]
-choreographer = ">=1.1.1"
+choreographer = ">=1.4.0"
 logistro = ">=1.0.8"
-orjson = ">=3.10.15"
 packaging = "*"
-pytest-timeout = ">=2.4.0"
 
 [[package]]
 name = "kiwisolver"
@@ -3952,6 +4072,27 @@ atomic-cache = ["atomicwrites"]
 interegular = ["interegular (>=0.3.1,<0.4.0)"]
 nearley = ["js2py"]
 regex = ["regex"]
+
+[[package]]
+name = "lazy-loader"
+version = "0.6"
+description = "Makes it easy to load subpackages and functions on demand."
+optional = false
+python-versions = ">=3.9"
+groups = ["main", "dev"]
+files = [
+    {file = "lazy_loader-0.6-py3-none-any.whl", hash = "sha256:77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056"},
+    {file = "lazy_loader-0.6.tar.gz", hash = "sha256:2f4b7824d6401958639008a0cae20c776b61dff619accd6890693e2de8260167"},
+]
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version >= \"3.11\"", dev = "python_version >= \"3.11\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
+
+[package.dependencies]
+packaging = "*"
+
+[package.extras]
+dev = ["changelist (==0.5)", "spin (==0.15)"]
+lint = ["pre-commit (==4.3.0)"]
+test = ["coverage[toml] (>=7.2)", "pytest (>=8.0)", "pytest-cov (>=5.0)"]
 
 [[package]]
 name = "logistro"
@@ -5051,7 +5192,6 @@ description = "Fast, correct Python JSON library supporting dataclasses, datetim
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "dev"]
-markers = "implementation_name == \"cpython\" or implementation_name == \"pypy\""
 files = [
     {file = "orjson-3.11.7-cp310-cp310-macosx_10_15_x86_64.macosx_11_0_arm64.macosx_10_15_universal2.whl", hash = "sha256:a02c833f38f36546ba65a452127633afce4cf0dd7296b753d3bb54e55e5c0174"},
     {file = "orjson-3.11.7-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b63c6e6738d7c3470ad01601e23376aa511e50e1f3931395b9f9c722406d1a67"},
@@ -5128,6 +5268,7 @@ files = [
     {file = "orjson-3.11.7-cp314-cp314-win_arm64.whl", hash = "sha256:4a2e9c5be347b937a2e0203866f12bba36082e89b402ddb9e927d5822e43088d"},
     {file = "orjson-3.11.7.tar.gz", hash = "sha256:9b1a67243945819ce55d24a30b59d6a168e86220452d2c96f4d1f093e71c0c49"},
 ]
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version == \"3.10\"", dev = "python_version == \"3.10\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
 
 [[package]]
 name = "overrides"
@@ -5140,7 +5281,7 @@ files = [
     {file = "overrides-7.7.0-py3-none-any.whl", hash = "sha256:c7ed9d062f78b8e4c1a7b70bd8796b35ead4d9f510227ef9c5dc7626c60d7e49"},
     {file = "overrides-7.7.0.tar.gz", hash = "sha256:55158fa3d93b98cc75299b1e67078ad9003ca27945c76162c1c0766d6f91820a"},
 ]
-markers = {main = "python_version < \"3.12\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\"", dev = "python_version < \"3.12\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version < \"3.12\"", dev = "python_version < \"3.12\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
 
 [[package]]
 name = "packaging"
@@ -5223,9 +5364,9 @@ files = [
 
 [package.dependencies]
 numpy = [
-    {version = ">=1.22.4", markers = "python_version < \"3.11\""},
     {version = ">=1.23.2", markers = "python_version == \"3.11\""},
     {version = ">=1.26.0", markers = "python_version >= \"3.12\""},
+    {version = ">=1.22.4", markers = "python_version < \"3.11\""},
 ]
 python-dateutil = ">=2.8.2"
 pytz = ">=2020.1"
@@ -6293,12 +6434,12 @@ version = "2.4.0"
 description = "pytest plugin to abort hanging tests"
 optional = false
 python-versions = ">=3.7"
-groups = ["main", "dev"]
+groups = ["dev"]
+markers = "implementation_name == \"cpython\" or implementation_name == \"pypy\""
 files = [
     {file = "pytest_timeout-2.4.0-py3-none-any.whl", hash = "sha256:c42667e5cdadb151aeb5b26d114aff6bdf5a907f176a007a30b940d3d865b5c2"},
     {file = "pytest_timeout-2.4.0.tar.gz", hash = "sha256:7e68e90b01f9eff71332b25001f85c75495fc4e3a836701876183c4bcfd0540a"},
 ]
-markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\"", dev = "implementation_name == \"cpython\" or implementation_name == \"pypy\""}
 
 [package.dependencies]
 pytest = ">=7.0.0"
@@ -8229,7 +8370,7 @@ python-versions = ">=3.10,<4"
 groups = ["main", "dev"]
 files = []
 develop = false
-markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\"", dev = "implementation_name == \"cpython\" or implementation_name == \"pypy\""}
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version == \"3.10\"", dev = "python_version == \"3.10\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
 
 [package.dependencies]
 atomicwrites = "^1.4.1"
@@ -8293,6 +8434,82 @@ type = "git"
 url = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git"
 reference = "44f365a21897a6694e73070cb1327dc9fb50f737"
 resolved_reference = "44f365a21897a6694e73070cb1327dc9fb50f737"
+
+[[package]]
+name = "web3-ethereum-defi"
+version = "1.1"
+description = "Integrate Web3 and DeFi protocols to Python applications"
+optional = false
+python-versions = ">=3.11,<4"
+groups = ["main", "dev"]
+files = []
+develop = false
+markers = {main = "(implementation_name == \"cpython\" or implementation_name == \"pypy\") and extra == \"direct-feed\" and python_version >= \"3.11\"", dev = "python_version >= \"3.11\" and (implementation_name == \"cpython\" or implementation_name == \"pypy\")"}
+
+[package.dependencies]
+atomicwrites = "^1.4.1"
+base58 = "^2.1.1"
+cachetools = ">=4"
+cairosvg = {version = ">=2.7.0", optional = true}
+eth-account = "^0.13.7"
+eth-bloom = "^2.0.0"
+eth-pydantic-types = "^0.2.0"
+eth-tester = "*"
+eth-typing = "^5.2.1"
+evm-trace = "^0.2.6"
+fastsimdjson = "^2.2"
+ffn = {version = "^1.1.2", optional = true}
+filelock = "^3.20.0"
+fpng = "^0.1.0"
+futureproof = "^0.3.1"
+gql = {version = "^3.3.0", extras = ["requests"], optional = true}
+joblib = "^1.4.2"
+jupyter = {version = "^1.0.0", optional = true}
+kaleido = {version = "^1.5.2", optional = true}
+matplotlib = {version = ">=3.5", optional = true}
+msgpack = "^1.0"
+numpy = {version = "<3", optional = true}
+pandas = ">=1.4"
+pillow = "^12.1.0"
+plotly = {version = ">6", optional = true}
+psutil = "^5.9.0"
+pyarrow = {version = "*", optional = true}
+pytest-xdist = {version = "^3.3.1", optional = true}
+python-slugify = "^8.0.4"
+pytz = ">=2026.1.0"
+requests-ratelimiter = "^0.7.0"
+rich = "^14.3.3"
+rlp = "^4.1.0"
+safe-eth-py = "^7.8.0"
+setuptools = ">=63,<=70"
+sigfig = "^1.3.2"
+strictyaml = "^1.7.3"
+tabulate = "^0.10.0"
+tenacity = {version = "*", optional = true}
+tqdm = {version = ">=4.66.1", optional = true}
+tqdm-loggable = ">=0.1.3"
+urllib3 = ">=2.6.3"
+web3 = "^7.12.0"
+web3-google-hsm = "^0.1.0"
+zstandard = "^0.25.0"
+
+[package.extras]
+ccxt = ["ccxt (>=4.5.16,<4.5.65)"]
+cloudflare-r2 = ["boto3 (>=1.41.0,<2.0.0)", "brotli (>=1.1.0,<2.0.0)"]
+data = ["cairosvg (>=2.7.0)", "ffn (>=1.1.2,<2.0.0)", "gql[requests] (>=3.3.0,<4.0.0)", "jupyter (>=1.0.0,<2.0.0)", "kaleido (>=1.5.2,<2.0.0)", "matplotlib (>=3.5)", "numpy (<3)", "plotly (>6)", "pyarrow", "tenacity", "tqdm (>=4.66.1)"]
+docs = ["Sphinx (>=4.5.0,<5.0.0)", "furo (>=2022.6.4.1,<2023.0.0.0)", "nbsphinx (>=0.8.9,<0.9.0)", "sphinx-autodoc-typehints (>=1.16.0,<2.0.0)", "sphinx-rtd-theme (>=1.0.0,<2.0.0)", "sphinx-rtd-theme (>=1.0.0,<2.0.0)", "sphinx-sitemap (>=2.2.0,<3.0.0)", "sphinx-sitemap (>=2.2.0,<3.0.0)", "standard-imghdr (>=3.13.0,<4.0.0) ; python_version >= \"3.13\"", "zope-dottedname (>=6.0,<7.0)"]
+duckdb = ["duckdb (==2.0.1)"]
+gsheets = ["gspread (>=6.2.1,<7.0.0)"]
+hyperliquid-backfill = ["boto3 (>=1.41.0,<2.0.0)", "duckdb (==2.0.1)", "lz4 (>=4.3.0,<5.0.0)"]
+hypersync = ["hypersync (>=1.1,<2.0)"]
+posts = ["duckdb (==2.0.1)", "feedparser (>=6.0.11,<7.0.0)", "tweepy (>=4.14,<5.0)"]
+test = ["pytest-xdist (>=3.3.1,<4.0.0)"]
+
+[package.source]
+type = "git"
+url = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git"
+reference = "b90d6d4ca9c5e86a749ac53da2028677dd247b66"
+resolved_reference = "b90d6d4ca9c5e86a749ac53da2028677dd247b66"
 
 [[package]]
 name = "web3-google-hsm"
@@ -8796,4 +9013,4 @@ qstrader = ["scipy", "trading-strategy-qstrader"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<4"
-content-hash = "e51c6de71c423895940c5aae70eb274ada4ff18c6867f997898b08ab64dedcc1"
+content-hash = "9d625ed9970f009f5b02ea319bffabac9c5eb2d4d5a6906e0f7e4456350a7d0c"

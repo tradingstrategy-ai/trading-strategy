@@ -282,12 +282,12 @@ class ExchangeUniverse:
     def from_json_fast(cls, data: str | bytes) -> "ExchangeUniverse":
         """Deserialise exchange universe from JSON without dataclasses_json reflection.
 
-        Uses ``orjson`` for JSON parsing and direct dict-to-object construction,
+        Uses ``fastsimdjson`` for JSON parsing and direct dict-to-object construction,
         bypassing the per-field type introspection that makes ``from_json()`` slow
         for large exchange sets (~17k exchanges).
         """
-        import orjson
-        raw = orjson.loads(data)
+        import fastsimdjson
+        raw = fastsimdjson.loads(data if isinstance(data, str) else data.decode("utf-8"))
         exchanges = {
             int(k): Exchange.from_dict_fast(v)
             for k, v in raw["exchanges"].items()

@@ -18,7 +18,7 @@ import datetime
 
 from tradingstrategy.utils.time import naive_utcnow
 
-import orjson
+import fastsimdjson
 import pandas as pd
 import requests
 from requests import Response
@@ -645,7 +645,7 @@ class CoingeckoUniverse:
         logger.info("Reading Coingecko data bundle to %s", fname)
         with zstandard.open(fname, "rb") as inp:
             dump = inp.read()
-            data = orjson.loads(dump)
+            data = fastsimdjson.loads(dump.decode("utf-8"))
             return CoingeckoUniverse(data)
 
     def save(self, fname: Path = DEFAULT_COINGECKO_BUNDLE, level=10) -> None:
@@ -661,7 +661,7 @@ class CoingeckoUniverse:
         """
         logger.info("Writing Coingecko data bundle to %s", fname)
         with zstandard.open(fname, "wb", cctx=zstandard.ZstdCompressor(level=level)) as out:
-            dump = orjson.dumps(self.data)
+            dump = fastsimdjson.dumpb(self.data)
             out.write(dump)
 
         logger.info(f"Zstd bundle size is {fname.stat().st_size:,} bytes")
