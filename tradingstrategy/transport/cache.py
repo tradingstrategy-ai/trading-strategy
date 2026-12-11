@@ -19,7 +19,6 @@ from pprint import pformat
 from typing import Callable, Collection, Dict, Literal, Optional, Tuple, Union
 
 import fastsimdjson
-import meteorjson
 import pandas as pd
 import pyarrow as pa
 import requests
@@ -1353,8 +1352,8 @@ class CachedHTTPTransport:
         # Load existing
         cached_load = {}
         for address in cached:
-            with open(get_cache_path(address), "rb") as f:
-                data = meteorjson.loads(f.read())
+            with open(get_cache_path(address), encoding="utf-8") as f:
+                data = fastsimdjson.loads(f.read())
                 data["cached"] = True
                 cached_load[address] = data
 

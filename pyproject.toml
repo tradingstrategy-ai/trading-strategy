@@ -69,8 +69,7 @@ trading-strategy-qstrader = {version = "^0.5.0", optional = true}
 
 # Needed for direct data feeds
 dash = {version = "^2.7.1", optional = true}
-fastsimdjson = "^2.2" # Byte encoding for JSON-derived cache and bundle records
-meteorjson = "^3.13" # Preserve strict decoding of remote data and existing caches
+fastsimdjson = "^2.2" # JSON decoding and byte encoding for caches and bundles
 typer = {version = "^0.7.0", optional = true}
 
 [tool.poetry.dev-dependencies]
@@ -79,7 +78,7 @@ typer = {version = "^0.7.0", optional = true}
 # deps/web3-ethereum-defi checkout. The lock also installs this source in CI.
 # Retain the previous pin for Python 3.10. Current eth-defi requires Python 3.11.
 web3-ethereum-defi = [
-  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "dec0427165e3be4078f4bbf6f2b573b00b3e1725", extras = ["data", "test"], python = ">=3.11"},
+  {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "a5e4f509e3b1bf2014f4a6accf218748e729e8a2", extras = ["data", "test"], python = ">=3.11"},
   {git = "https://github.com/tradingstrategy-ai/web3-ethereum-defi.git", rev = "44f365a21897a6694e73070cb1327dc9fb50f737", extras = ["data", "test"], python = "<3.11"},
 ]
 coloredlogs = "^15.0.1"

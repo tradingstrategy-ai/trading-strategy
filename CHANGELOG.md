@@ -1,6 +1,6 @@
 # Current
 
-- Replace upstream `orjson` with `meteorjson` for strict JSON reads and `fastsimdjson` for cache and bundle writes (2026-12-10).
+- Replace upstream `orjson` with `fastsimdjson` for JSON reads and cache and bundle writes (2026-12-10).
 
 - Carry published vault deposit and redemption minimums from the JSON export into trading-pair metadata (2026-12-04).
 

@@ -19,7 +19,6 @@ import datetime
 from tradingstrategy.utils.time import naive_utcnow
 
 import fastsimdjson
-import meteorjson
 import pandas as pd
 import requests
 from requests import Response
@@ -646,7 +645,7 @@ class CoingeckoUniverse:
         logger.info("Reading Coingecko data bundle to %s", fname)
         with zstandard.open(fname, "rb") as inp:
             dump = inp.read()
-            data = meteorjson.loads(dump)
+            data = fastsimdjson.loads(dump.decode("utf-8"))
             return CoingeckoUniverse(data)
 
     def save(self, fname: Path = DEFAULT_COINGECKO_BUNDLE, level=10) -> None:
