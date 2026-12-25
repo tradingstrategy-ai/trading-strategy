@@ -180,6 +180,7 @@ _DELTAS = {
     TimeBucket.d7: datetime.timedelta(days=7),
     TimeBucket.d30: datetime.timedelta(days=30),
     TimeBucket.d360: datetime.timedelta(days=360),
+    TimeBucket.d365: datetime.timedelta(days=365),
     TimeBucket.infinite: datetime.timedelta.max,
     TimeBucket.not_applicable: datetime.timedelta(0),  # some sort of a NULL value
 }

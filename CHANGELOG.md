@@ -1,5 +1,7 @@
 # Current
 
+- Fix `TimeBucket.d365` raising `KeyError` in `to_timedelta()`, `to_hours()`, `to_frequency()` and comparisons (2026-12-25).
+
 - Replace upstream `orjson` with `fastsimdjson` for JSON reads and cache and bundle writes (2026-12-10).
 
 - Carry published vault deposit and redemption minimums from the JSON export into trading-pair metadata (2026-12-04).
