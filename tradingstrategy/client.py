@@ -319,7 +319,7 @@ class Client(BaseClient):
             Trading pairs internal ids we query data for.
             Get internal ids from pair dataset.
 
-        :param time_bucket:
+        :param bucket:
             Candle time frame
 
         :param start_time:
@@ -336,7 +336,15 @@ class Client(BaseClient):
             Display on download progress bar.
 
         :return:
-            Candles dataframe
+            The candle DataFrame has a datetime index named ``timestamp``.
+            The same values are also available in the ``timestamp`` column. To
+            use a default integer index, for example before grouping by
+            ``pair_id`` and ``timestamp``, use ``candles.reset_index(drop=True)``.
+            This keeps the timestamp column without inserting a second one.
+
+            The ``avg`` column is present for compatibility with the candle
+            schema but is filled with NaN for this endpoint, which does not
+            supply an average price.
 
         :raise tradingstrategy.transport.jsonl.JSONLMaxResponseSizeExceeded:
                 If the max_bytes limit is breached
