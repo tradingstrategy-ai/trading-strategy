@@ -82,21 +82,31 @@ class BinanceDownloader:
 
         Download is cached.
 
-        .. note ::
-            If you want to use this data in our framework, you will need to add informational columns to the dataframe and overwrite it. See code below.
+        To add pair information to the downloaded candles:
 
         .. code-block:: python
+
+            import datetime
+
+            from tradingstrategy.binance.downloader import BinanceDownloader
+            from tradingstrategy.binance.utils import add_info_columns_to_ohlc, generate_pair_for_binance
+            from tradingstrategy.timebucket import TimeBucket
+
             symbol = "ETHUSDT"
-            df = get_binance_candlestick_data(symbol, TimeBucket.h1, datetime.datetime(2021, 1, 1), datetime.datetime(2021, 4, 1))
-            df = add_informational_columns(df, pair, EXCHANGE_SLUG)
-            path = get_parquet_path(symbol, TimeBucket.h1, datetime.datetime(2021, 1, 1), datetime.datetime(2021, 4, 1))
-            df.to_parquet(path)
+            downloader = BinanceDownloader()
+            df = downloader.fetch_candlestick_data(
+                symbols=symbol,
+                time_bucket=TimeBucket.h1,
+                start_at=datetime.datetime(2021, 1, 1),
+                end_at=datetime.datetime(2021, 4, 1),
+            )
+            df = add_info_columns_to_ohlc(df, {symbol: generate_pair_for_binance(symbol)})
 
-        :param symbol:
-            Trading pair symbol E.g. ETHUSDC
+        :param symbols:
+            Trading pair symbol or list of symbols, e.g. ``ETHUSDC``.
 
-        :param interval:
-            Can be one of `1s, 1m, 3m, 5m, 15m, 30m, 1h, 2h, 4h, 6h, 8h, 12h, 1d, 3d, 1w, 1M`
+        :param time_bucket:
+            Candle interval as a :py:class:`~tradingstrategy.timebucket.TimeBucket`.
 
         :param start_at:
             Start date of the data
@@ -330,16 +340,16 @@ class BinanceDownloader:
     ) -> pd.DataFrame:
         """Get daily lending interest rates for a given asset from Binance, resampled to the given time bucket.
 
-        :param asset_symbol:
-            See py:method:`tradingstrategy.binance.downloader.get_all_lending_symbols` for valid symbols
+        :param asset_symbols:
+            One or more asset symbols. See :py:meth:`fetch_all_lending_symbols` for valid symbols.
 
         :param time_bucket:
             Time bucket to resample the data to
 
-        :param start_date:
-            Start date for the data. Note this value cannot be eariler than datetime.datetime(2019,4,1) due to Binance data limitations
+        :param start_at:
+            Start date for the data. Binance lending data is unavailable before 1 April 2019.
 
-        :param end_date:
+        :param end_at:
             End date for the data
 
         :param force_download:
